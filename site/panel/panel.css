@@ -1,0 +1,54 @@
+/* The panel of cards. The page gives the colours: --back, --card, --soft, --ink, --quiet, --line, --accent, --mono, and one --kind for each kind. */
+.panel { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.panel [hidden] { display: none; }
+.panel__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1rem 1.5rem .75rem; border-bottom: 1px solid var(--line); }
+.panel__title { flex-basis: 100%; margin: 0; font-size: 1.125rem; line-height: 1.3; }
+.panel__actions { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.panel__button { padding: .4rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--back); color: var(--ink); font: inherit; font-size: .8125rem; cursor: pointer; }
+.panel__button:hover { background: var(--soft); }
+.panel__button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--back); }
+.panel__kinds { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.panel__cards { display: grid; align-content: start; gap: 1.5rem; overflow-y: auto; padding: 1.5rem; }
+.panel__none { margin: 0; color: var(--quiet); }
+.panel :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.kind { display: flex; align-items: center; gap: .25rem; padding: 2px .5rem 2px 2px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .8125rem; cursor: pointer; }
+.kind:hover { background: var(--soft); }
+.panel__kinds--some .kind[aria-pressed=false] { color: var(--quiet); }
+.kind[aria-pressed=true] { border-color: var(--kind); background: color-mix(in oklab, var(--kind) 20%, var(--card)); font-weight: 600; }
+.kind .card__icon { width: 1.25rem; height: 1.25rem; padding: .2rem; stroke-width: 2.25; }
+
+.group { min-width: 0; max-width: 70rem; }
+.group__title { margin: 0 0 .5rem; font-size: 1rem; }
+.group__list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.group__list > li { min-width: 0; }
+.card { margin: 0; border: 1px solid var(--line); border-left: 4px solid var(--kind); border-radius: 8px; background: var(--card); }
+.card__summary { display: flex; align-items: flex-start; gap: .75rem; width: auto; padding: .75rem; border-radius: inherit; font-weight: 400; cursor: pointer; list-style: none; }
+.card__summary::-webkit-details-marker { display: none; }
+.card__summary:hover { background: var(--soft); }
+.card__icon { flex: none; width: 2.25rem; height: 2.25rem; padding: .4rem; border-radius: 50%; background: color-mix(in oklab, var(--kind) 22%, var(--card)); fill: none; stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.card__text { flex: 1; min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+.card__small { color: var(--quiet); font-size: .8125rem; }
+.card__title { font-weight: 600; }
+.card__then { font-size: .9375rem; }
+.card__side { flex: none; display: grid; justify-items: end; gap: .25rem; }
+.card__inside { display: grid; gap: .25rem 1rem; padding: 0 .75rem .75rem; }
+.card__part { min-width: 0; }
+.card__heading { margin: .5rem 0 .25rem; font-size: .875rem; }
+.card__words { margin: 0 0 .25rem; font-size: .875rem; }
+/* As tall as what is in it: a card never scrolls. */
+.card__code { margin: 0; padding: .5rem; overflow: visible; border-radius: 6px; background: var(--soft); font: .8125rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.card__checks { margin: .5rem 0 0; padding-left: 1.25rem; font-size: .875rem; }
+.line { display: block; padding-left: .25rem; border-left: 3px solid transparent; }
+.line--key { border-left-color: var(--kind); background: color-mix(in oklab, var(--kind) 18%, var(--soft)); }
+.line--key .line__name { font-weight: 700; }
+.line__note { color: var(--quiet); font-family: var(--sans); font-style: italic; }
+.badge { display: inline-block; padding: .15rem .55rem; border-radius: 999px; background: var(--soft); color: var(--ink); font-size: .8125rem; font-weight: 500; line-height: 1.3; }
+.badge--good { background: var(--good); color: var(--on-good); }
+.badge--bad { background: var(--bad); color: var(--on-bad); }
+.badge--wait { background: var(--wait); color: var(--on-wait); }
+
+.panel__cards, .sheet { container-type: inline-size; }
+@container (min-width: 46rem) { .card__inside--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+/* What a picture is made of. Never seen itself. */
+.sheet { position: absolute; left: -200rem; top: 0; display: grid; gap: 1rem; width: 75rem; padding: 1.5rem; background: var(--back); color: var(--ink); }

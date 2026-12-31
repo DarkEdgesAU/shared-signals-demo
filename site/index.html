@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Who else needs to know? Shared signals, as cards</title>
+<meta name="description" content="Play what can happen to somebody's account, and see what other services are told with the OpenID Shared Signals Framework, CAEP and RISC.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panel/panel.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="story">
+  <h1>Who else needs to know?</h1>
+  <p class="intro">Alex runs a company's finances, and has let an agent pay suppliers through another service. Play what can happen to Alex's account, and see what that service is told.</p>
+  <p class="start"><button id="again" class="quiet" type="button">Start again</button> <span id="covered" role="status"></span></p>
+  <p id="problem" role="alert" hidden></p>
+  <section aria-labelledby="there-title">
+    <h2 id="there-title">At the other service</h2>
+    <dl class="alex" aria-live="polite">
+      <div><dt>Alex</dt><dd><span id="there"></span> <button id="sign-in" class="quiet" type="button" hidden>Sign in again</button></dd></div>
+      <div><dt>Doubts about Alex</dt><dd id="doubts"></dd></div>
+      <div><dt>May the agent pay?</dt><dd id="pays"></dd></div>
+    </dl>
+  </section>
+  <div id="scenarios"></div>
+  <footer>
+    <p>Alex and both services are made up. Your browser plays them all: it makes the provider's key, signs each event, and checks it as the other service would. Nothing is sent anywhere.</p>
+    <p>What a service does with a signal is its own choice. The standards say what is told, and this page shows one sensible answer.</p>
+    <p>The events follow the <a href="https://openid.net/specs/openid-sharedsignals-framework-1_0-final.html">Shared Signals Framework</a>, <a href="https://openid.net/specs/openid-caep-1_0-final.html">CAEP</a> and
+    <a href="https://openid.net/specs/openid-risc-1_0-final.html">RISC</a> of the OpenID Foundation. How a recovery ended comes from <a href="https://trustaige.github.io/openid-recovery-events/">OpenID Recovery Events</a>, a draft by Trustaige Limited that was
+    <a href="https://github.com/openid/sharedsignals/issues/371">proposed to the working group</a>. It isn't adopted and may change, so its events have made-up addresses here.</p>
+    <p>An independent demonstration. It isn't certified or endorsed by the OpenID Foundation. <a href="https://github.com/DarkEdgesAU/shared-signals-demo">Source</a></p>
+  </footer>
+</main>
+<section id="panel" aria-label="Signals"></section>
+<noscript><p>This page signs and checks events in your browser, so it needs JavaScript.</p></noscript>
+</body>
+</html>
