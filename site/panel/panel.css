@@ -15,7 +15,7 @@
 .kind { display: flex; align-items: center; gap: .25rem; padding: 2px .5rem 2px 2px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .8125rem; cursor: pointer; }
 .kind:hover { background: var(--soft); }
 .panel__kinds--some .kind[aria-pressed=false] { color: var(--quiet); }
-.kind[aria-pressed=true] { border-color: var(--kind); background: color-mix(in oklab, var(--kind) 20%, var(--card)); font-weight: 600; }
+.kind[aria-pressed=true] { border-color: var(--kind); color: var(--ink); background: color-mix(in oklab, var(--kind) 20%, var(--card)); font-weight: 600; }
 .kind .card__icon { width: 1.25rem; height: 1.25rem; padding: .2rem; stroke-width: 2.25; }
 
 .group { min-width: 0; max-width: 70rem; }
@@ -50,5 +50,10 @@
 
 .panel__cards, .sheet { container-type: inline-size; }
 @container (min-width: 46rem) { .card__inside--two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@container (max-width: 32rem) {
+  .card__summary { flex-wrap: wrap; }
+  .card__text { flex-basis: calc(100% - 3rem); }
+  .card__side { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; padding-left: 3rem; }
+}
 /* What a picture is made of. Never seen itself. */
 .sheet { position: absolute; left: -200rem; top: 0; display: grid; gap: 1rem; width: 75rem; padding: 1.5rem; background: var(--back); color: var(--ink); }
