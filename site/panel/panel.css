@@ -6,6 +6,7 @@
 .panel__actions { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .panel__button { padding: .4rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--back); color: var(--ink); font: inherit; font-size: .8125rem; cursor: pointer; }
 .panel__button:hover { background: var(--soft); }
+.panel__button:disabled { opacity: .45; cursor: default; }
 .panel__button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--back); }
 .panel__kinds { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
 .panel__cards { display: grid; align-content: start; gap: 1.5rem; overflow-y: auto; padding: 1.5rem; }

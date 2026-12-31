@@ -1,11 +1,12 @@
 // A panel of cards: each opens to what was said, field by field, and explained. It can be filtered by kind, opened all at once, and copied or downloaded as a picture.
 // Everything is put in as text.
 //
-//   const shown = panel(element, { title, kinds: { id: { name, icon } }, note, time, file, nothing });
+//   const shown = panel(element, { title, kinds: { id: { name, icon } }, note, time, file, nothing, cleared });
 //   shown.add({ key, kind, group: { id, title }, from, title, then, small, badges: [{ text, tone }], parts: [{ title, value | text, checks, tone }] });
 //   shown.replace(cards)   the same cards again stay open
 //   shown.name(title)
 //
+// `nothing` is said when there are no cards, and `cleared` when a person has cleared them.
 // `note(name)` explains a field: { text, marked }. `time(name, value)` puts a time in words. The colour of a kind is the page's: .kind--{id} { --kind: … }.
 import { picture } from './image.js';
 
@@ -19,11 +20,12 @@ export function make(name, className, text) {
 /** A circle, as part of a path. */
 export const round = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
-export function panel(host, { title, kinds, note = () => undefined, time = () => undefined, file, nothing }) {
+export function panel(host, { title, kinds, note = () => undefined, time = () => undefined, file, nothing, cleared = nothing }) {
   const heading = make('h2', 'panel__title', title);
   const expand = button('Expand all');
   const copy = button('Copy image');
   const download = button('Download image');
+  const clear = button('Clear');
   const filters = make('ul', 'panel__kinds');
   filters.setAttribute('aria-label', 'Show only cards about');
   const box = make('div', 'panel__cards');
@@ -31,7 +33,7 @@ export function panel(host, { title, kinds, note = () => undefined, time = () =>
   box.append(none);
   const bar = make('header', 'panel__bar');
   const actions = make('div', 'panel__actions');
-  actions.append(expand, copy, download);
+  actions.append(expand, copy, download, clear);
   bar.append(heading, actions, filters);
   host.classList.add('panel');
   host.append(bar, box);
@@ -113,12 +115,14 @@ export function panel(host, { title, kinds, note = () => undefined, time = () =>
   const items = () => [...box.querySelectorAll('li[data-kind]')];
   const seen = () => items().filter((one) => !one.hidden).map((one) => one.firstChild);
   const chosen = new Set();
+  let wiped = false;
   let before;
   function filter() {
     for (const item of items()) item.hidden = chosen.size > 0 && !chosen.has(item.dataset.kind);
     for (const group of box.querySelectorAll('.group')) group.hidden = !group.querySelector('li[data-kind]:not([hidden])');
     none.hidden = seen().length > 0;
-    none.textContent = items().length ? 'No cards of that kind yet. Press the marked names above again to see all.' : nothing;
+    none.textContent = items().length ? 'No cards of that kind yet. Press the marked names above again to see all.' : wiped ? cleared : nothing;
+    clear.disabled = !items().length;
     const all = seen().length > 0 && seen().every((one) => one.open);
     expand.textContent = all ? 'Close all' : 'Expand all';
   }
@@ -139,6 +143,16 @@ export function panel(host, { title, kinds, note = () => undefined, time = () =>
   // Also when one is opened by hand, so that the button says what it will do.
   box.addEventListener('toggle', filter, true);
   expand.addEventListener('click', () => { opened = expand.textContent === 'Expand all'; seen().forEach((one) => { one.open = opened; }); filter(); });
+  /** As it was at first: no cards, all kinds, and the next ones closed. */
+  clear.addEventListener('click', () => {
+    box.querySelectorAll('.group').forEach((one) => one.remove());
+    chosen.clear();
+    filters.classList.remove('panel__kinds--some');
+    filters.querySelectorAll('.kind').forEach((one) => one.setAttribute('aria-pressed', 'false'));
+    opened = false;
+    wiped = true;
+    filter();
+  });
 
   for (const [kind, { name }] of Object.entries(kinds)) {
     const choose = make('button', `kind kind--${kind}`);
@@ -186,12 +200,14 @@ export function panel(host, { title, kinds, note = () => undefined, time = () =>
   return {
     /** Follows the cards down, unless the person has scrolled away from the end. */
     add(one) {
+      wiped = false;
       const following = atEnd();
       put(one).open = opened;
       filter();
       if (following) box.scrollTop = box.scrollHeight;
     },
     replace(cards) {
+      wiped = false;
       const open = new Set(items().filter((one) => one.firstChild.open).map((one) => one.dataset.key));
       const top = box.scrollTop;
       box.querySelectorAll('.group').forEach((one) => one.remove());
